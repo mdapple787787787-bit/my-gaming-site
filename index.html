@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B444 Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#003c38;color:white;font-family:Arial}
+header{background:#07534e;padding:17px;display:flex;
+justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#ffd34d}
+button{border:0;border-radius:10px;padding:12px;
+font-weight:bold;background:#e8b936;color:#172d25}
+nav{display:flex;gap:10px;padding:15px;overflow:auto}
+nav button{background:#07534e;color:white;white-space:nowrap}
+.banner{margin:15px;padding:25px;border-radius:15px;
+background:linear-gradient(120deg,#064b36,#a16c17);
+text-align:center}
+.banner h1{color:#ffdb58;font-size:36px}
+h2{color:#27e6ba;margin:20px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;padding:12px}
+.game{background:#07534e;border-radius:13px;
+padding:22px 8px;text-align:center;min-height:105px}
+.game span{font-size:32px;display:block;margin-bottom:8px}
+.panel{background:#fff;color:#333;border-radius:18px;
+margin:15px;padding:20px}
+.panel button{margin:5px}
+input{width:100%;padding:13px;margin:8px 0;
+border:1px solid #ccc;border-radius:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;
+background:#004a43;display:flex;justify-content:space-around;
+padding:13px 3px}
+.bottom button{background:transparent;color:#35edc0;
+font-size:12px;padding:7px}
+.page{padding-bottom:85px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">B444</div>
+<div>
+<button onclick="show('login')">Login</button>
+<button onclick="show('register')">Register</button>
+</div>
+</header>
+
+<div class="page" id="home">
+<div class="banner">
+<h1>B444</h1>
+<h3>WELCOME TO B444 GAMING</h3>
+<p>Play Free • Enjoy Games • Earn Demo Coins</p>
+<button onclick="show('register')">JOIN NOW</button>
+</div>
+
+<nav>
+<button onclick="show('home')">HOT GAMES</button>
+<button onclick="show('home')">FAVORITES</button>
+<button onclick="show('home')">SLOTS</button>
+</nav>
+
+<h2>🔥 HOT GAMES</h2>
+<div class="games">
+<div class="game"><span>👑</span>Super Ace</div>
+<div class="game"><span>🎰</span>Slots</div>
+<div class="game"><span>🐉</span>Dragon Game</div>
+<div class="game"><span>🚀</span>Rocket Game</div>
+<div class="game"><span>🎯</span>Lucky Game</div>
+<div class="game"><span>💎</span>Diamond Game</div>
+</div>
+</div>
+
+<div id="login" class="panel hidden">
+<h2>Login</h2>
+<input placeholder="Email or Phone">
+<input type="password" placeholder="Password">
+<button onclick="alert('Demo login only')">LOGIN</button>
+<button onclick="show('home')">BACK</button>
+</div>
+
+<div id="register" class="panel hidden">
+<h2>Create Account</h2>
+<input placeholder="Your Name">
+<input placeholder="Phone Number">
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="alert('Registration demo')">REGISTER</button>
+<button onclick="show('home')">BACK</button>
+</div>
+
+<div id="account" class="panel hidden">
+<h2>MY ACCOUNT</h2>
+<h3>B444 MEMBER</h3>
+<p>Demo Coin Balance</p>
+<h1 id="balance">1000 Coins</h1>
+<button onclick="show('deposit')">Deposit</button>
+<button onclick="show('withdraw')">Withdrawal</button>
+<button onclick="show('wallet')">Bank Account</button>
+<hr>
+<h3>Member Center</h3>
+<p>🏆 My Rewards</p>
+<p>🎮 Game History</p>
+<p>📋 Transaction History</p>
+<p>🎁 Invite Friends</p>
+<p>🔐 Security Center</p>
+</div>
+
+<div id="deposit" class="panel hidden">
+<h2>DEPOSIT</h2>
+<p>Payment method setup coming soon.</p>
+<input placeholder="Amount">
+<button onclick="alert('Demo only. No real payment.')">CONTINUE</button>
+<button onclick="show('account')">BACK</button>
+</div>
+
+<div id="withdraw" class="panel hidden">
+<h2>WITHDRAWAL</h2>
+<input placeholder="Amount">
+<p>Withdrawal wallet must be registered first.</p>
+<button onclick="show('wallet')">ADD WALLET</button>
+</div>
+
+<div id="wallet" class="panel hidden">
+<h2>MY WALLET</h2>
+<input placeholder="Wallet Number">
+<select style="padding:12px;width:100%">
+<option>bKash</option>
+<option>Nagad</option>
+</select>
+<button onclick="alert('Demo wallet form')">SAVE</button>
+</div>
+
+<div class="bottom">
+<button onclick="show('home')">🏠<br>Home</button>
+<button onclick="show('home')">🎁<br>Promotion</button>
+<button onclick="show('home')">👥<br>Invite</button>
+<button onclick="show('account')">👤<br>Member</button>
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.page,.panel').forEach(
+e=>e.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+</script>
+</body>
+</html>
